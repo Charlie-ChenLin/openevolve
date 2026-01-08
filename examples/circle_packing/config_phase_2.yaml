@@ -4,15 +4,28 @@ checkpoint_interval: 10
 log_level: "INFO"
 
 # LLM configuration
+# llm:
+#   primary_model: "google/gemini-2.0-flash-001"
+#   # primary_model: "llama3.1-8b"
+#   primary_model_weight: 0.8
+#   secondary_model: "anthropic/claude-3.7-sonnet"
+#   # secondary_model: "llama-4-scout-17b-16e-instruct"
+#   secondary_model_weight: 0.2
+#   api_base: "https://openrouter.ai/api/v1"
+#   # api_base: "https://api.cerebras.ai/v1"
+
 llm:
-  primary_model: "google/gemini-2.0-flash-001"
-  # primary_model: "llama3.1-8b"
-  primary_model_weight: 0.8
-  secondary_model: "anthropic/claude-3.7-sonnet"
-  # secondary_model: "llama-4-scout-17b-16e-instruct"
-  secondary_model_weight: 0.2
-  api_base: "https://openrouter.ai/api/v1"
-  # api_base: "https://api.cerebras.ai/v1"
+  api_base: "http://localhost:8000/v1"
+  # vLLM 的 API 需要一个 OpenAI 风格的 key；和你 vLLM 启动时的 --api-key 一致
+  api_key: "local-anything"
+
+  # 用 models 列表（单模型也这么写）
+  models:
+    # - name: "qwen2.5-0.5b-local"
+    # - name: "qwen3-4b-instruct-2507"
+    - name: "Qwen3-30B-A3B-Instruct-2507"
+      weight: 1.0
+      
   temperature: 0.7
   top_p: 0.95
   max_tokens: 8192

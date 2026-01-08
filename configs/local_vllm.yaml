@@ -1,0 +1,37 @@
+# configs/local_vllm_qwen.yaml
+log_level: INFO
+# 仅示意：把该项从 true 改成 false
+# diff_based_evolution: false    # 用整文件重写替代 diff
+# max_code_length: 30000         # 留富余，避免被截断
+
+
+llm:
+  api_base: "http://localhost:8000/v1"
+  # vLLM 的 API 需要一个 OpenAI 风格的 key；和你 vLLM 启动时的 --api-key 一致
+  api_key: "local-anything"
+
+  # 用 models 列表（单模型也这么写）
+  models:
+    # - name: "qwen2.5-0.5b-local"
+    # - name: "qwen3-4b-instruct-2507"
+    - name: "Qwen3-30B-A3B-Instruct-2507"
+      weight: 1.0
+
+  # 采样/生成参数（OpenEvolve 会透传给 OpenAI 兼容接口）
+  temperature: 0.2
+  top_p: 0.9
+  max_tokens: 512
+  timeout: 120
+  retries: 3
+
+  # 可选：如果你这版支持附加 body（有的版本叫 extra_body / request_kwargs / request_extra_body）
+  # request_extra_body:
+  #   top_k: 50
+  #   repetition_penalty: 1.05
+  #   seed: 123
+
+prompt:
+  system_message: |
+    You are an expert code optimizer. Improve the code while keeping I/O stable.
+
+# 其它保持默认即可
